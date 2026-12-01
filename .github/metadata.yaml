@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+# Triaged by AI-assisted bulk pass (2026-04-29).
+description: "Dimensionless Lie-group transformations — rotation, scale, and shear — acting on Euclidean space for Swift."
+topics:
+  - primitives
+  - symmetry
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
