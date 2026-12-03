@@ -1,9 +1,9 @@
 #if Pair
-public import Pair
-public import Symmetry
+    public import Pair
+    public import Symmetry
 
-extension Phase {
+    extension Phase {
 
-    public typealias Value<Payload> = Pair<Phase, Payload>
-}
+        public typealias Value<Payload> = Pair<Phase, Payload>
+    }
 #endif
