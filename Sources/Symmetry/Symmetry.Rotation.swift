@@ -1,16 +1,18 @@
-public struct Rotation<let N: Int, Scalar> {
+extension Symmetry {
+    public struct Rotation<let N: Int, Scalar> {
 
-    public var matrix: InlineArray<N, InlineArray<N, Scalar>>
+        public var matrix: InlineArray<N, InlineArray<N, Scalar>>
 
-    @inlinable
-    public init(matrix: consuming InlineArray<N, InlineArray<N, Scalar>>) {
-        self.matrix = matrix
+        @inlinable
+        public init(matrix: consuming InlineArray<N, InlineArray<N, Scalar>>) {
+            self.matrix = matrix
+        }
     }
 }
 
-extension Rotation: Sendable where Scalar: Sendable {}
+extension Symmetry.Rotation: Sendable where Scalar: Sendable {}
 
-extension Rotation: Equatable where N == 2, Scalar: Equatable {
+extension Symmetry.Rotation: Equatable where N == 2, Scalar: Equatable {
 
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
@@ -19,7 +21,7 @@ extension Rotation: Equatable where N == 2, Scalar: Equatable {
     }
 }
 
-extension Rotation: Hashable where N == 2, Scalar: Hashable {
+extension Symmetry.Rotation: Hashable where N == 2, Scalar: Hashable {
 
     @inlinable
     public func hash(into hasher: inout Hasher) {
@@ -31,7 +33,7 @@ extension Rotation: Hashable where N == 2, Scalar: Hashable {
 }
 
 #if !hasFeature(Embedded)
-    extension Rotation: Codable where N == 2, Scalar: Codable, Scalar: BinaryFloatingPoint {
+    extension Symmetry.Rotation: Codable where N == 2, Scalar: Codable, Scalar: BinaryFloatingPoint {
 
         private enum CodingKeys: String, CodingKey {
             case a, b, c, d
@@ -63,7 +65,7 @@ extension Rotation: Hashable where N == 2, Scalar: Hashable {
     }
 #endif
 
-extension Rotation where Scalar: ExpressibleByIntegerLiteral {
+extension Symmetry.Rotation where Scalar: ExpressibleByIntegerLiteral {
 
     @inlinable
     public static var identity: Self {
@@ -77,7 +79,7 @@ extension Rotation where Scalar: ExpressibleByIntegerLiteral {
     }
 }
 
-extension Rotation where N == 2, Scalar: SignedNumeric {
+extension Symmetry.Rotation where N == 2, Scalar: SignedNumeric {
 
     @inlinable
     public init(cos: Scalar, sin: Scalar) {

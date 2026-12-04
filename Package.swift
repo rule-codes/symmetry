@@ -16,40 +16,30 @@ let package = Package(
             name: "Symmetry",
             targets: ["Symmetry"]
         ),
-        .library(
-            name: "Symmetry Test Support",
-            targets: ["Symmetry Test Support"]
-        ),
         .library(name: "Symmetry Pair", targets: ["Symmetry Pair"]),
     ],
     traits: [
-        .trait(name: "Pair", description: "Pair integration"),
+        .trait(name: "Pair", description: "Pair integration")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/pair", branch: "main"),
+        .package(url: "https://github.com/rule-codes/pair", branch: "main")
     ],
     targets: [
         .target(
             name: "Symmetry",
             dependencies: []
         ),
-        .target(
-            name: "Symmetry Test Support",
-            dependencies: [.target(name: "Symmetry")],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Symmetry Tests",
             dependencies: [
-                .target(name: "Symmetry"),
-                .target(name: "Symmetry Test Support"),
+                .target(name: "Symmetry")
             ]
         ),
         .target(
             name: "Symmetry Pair",
             dependencies: [
                 .target(name: "Symmetry"),
-                .product(name: "Pair", package: "pair", condition: .when(traits: ["Pair"])),
+                .product(name: "Pair", package: "pair"),
             ]
         ),
         .testTarget(
@@ -57,7 +47,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Symmetry Pair"),
                 .target(name: "Symmetry"),
-                .product(name: "Pair", package: "pair", condition: .when(traits: ["Pair"])),
+                .product(name: "Pair", package: "pair"),
             ]
         ),
     ],

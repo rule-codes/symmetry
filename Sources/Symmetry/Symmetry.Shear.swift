@@ -1,30 +1,32 @@
-public struct Shear<let N: Int, Scalar: FloatingPoint> {
+extension Symmetry {
+    public struct Shear<let N: Int, Scalar: FloatingPoint> {
 
-    /// The amounts of shear. The diagonal is always zero: a shear has no
-    /// amount along an axis onto itself, so it is not part of the value.
-    @usableFromInline
-    internal var storage: InlineArray<N, InlineArray<N, Scalar>>
+        /// The amounts of shear. The diagonal is always zero: a shear has no
+        /// amount along an axis onto itself, so it is not part of the value.
+        @usableFromInline
+        internal var storage: InlineArray<N, InlineArray<N, Scalar>>
 
-    /// Creates a shear from its factors, setting the diagonal to zero.
-    @inlinable
-    public init(_ factors: consuming InlineArray<N, InlineArray<N, Scalar>>) {
-        var factors = factors
-        (0..<N).forEach { i in
-            factors[i][i] = .zero
+        /// Creates a shear from its factors, setting the diagonal to zero.
+        @inlinable
+        public init(_ factors: consuming InlineArray<N, InlineArray<N, Scalar>>) {
+            var factors = factors
+            (0..<N).forEach { i in
+                factors[i][i] = .zero
+            }
+            self.storage = factors
         }
-        self.storage = factors
     }
 }
 
-extension Shear: Sendable where Scalar: Sendable {}
+extension Symmetry.Shear: Sendable where Scalar: Sendable {}
 
-extension Shear {
+extension Symmetry.Shear {
 
     @inlinable
     public var factors: InlineArray<N, InlineArray<N, Scalar>> { storage }
 }
 
-extension Shear: Equatable where N == 2 {
+extension Symmetry.Shear: Equatable where N == 2 {
 
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
@@ -32,7 +34,7 @@ extension Shear: Equatable where N == 2 {
     }
 }
 
-extension Shear: Hashable where N == 2, Scalar: Hashable {
+extension Symmetry.Shear: Hashable where N == 2, Scalar: Hashable {
 
     @inlinable
     public func hash(into hasher: inout Hasher) {
@@ -42,7 +44,7 @@ extension Shear: Hashable where N == 2, Scalar: Hashable {
 }
 
 #if !hasFeature(Embedded)
-    extension Shear: Codable where N == 2, Scalar: Codable {
+    extension Symmetry.Shear: Codable where N == 2, Scalar: Codable {
 
         private enum CodingKeys: String, CodingKey {
             case x, y
@@ -63,7 +65,7 @@ extension Shear: Hashable where N == 2, Scalar: Hashable {
     }
 #endif
 
-extension Shear where Scalar: ExpressibleByIntegerLiteral {
+extension Symmetry.Shear where Scalar: ExpressibleByIntegerLiteral {
 
     @inlinable
     public static var identity: Self {
@@ -71,7 +73,7 @@ extension Shear where Scalar: ExpressibleByIntegerLiteral {
     }
 }
 
-extension Shear where N == 2 {
+extension Symmetry.Shear where N == 2 {
 
     @inlinable
     public var x: Scalar {
