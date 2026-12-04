@@ -98,3 +98,6 @@ extension Symmetry.Shear where N == 2 {
     }
 
 }
+
+@available(*, deprecated, renamed: "Symmetry.Shear")
+public typealias Shear<let N: Int, Scalar: FloatingPoint> = Symmetry.Shear<N, Scalar>

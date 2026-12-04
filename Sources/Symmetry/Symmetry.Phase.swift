@@ -33,3 +33,6 @@ extension Symmetry.Phase {
 #if !hasFeature(Embedded)
     extension Symmetry.Phase: Codable {}
 #endif
+
+@available(*, deprecated, renamed: "Symmetry.Phase")
+public typealias Phase = Symmetry.Phase
