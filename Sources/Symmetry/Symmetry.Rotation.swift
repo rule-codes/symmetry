@@ -72,7 +72,7 @@ extension Symmetry.Rotation where Scalar: ExpressibleByIntegerLiteral {
         var m = InlineArray<N, InlineArray<N, Scalar>>(
             repeating: InlineArray<N, Scalar>(repeating: 0)
         )
-        (0..<N).forEach { i in
+        for i in (0..<N) {
             m[i][i] = 1
         }
         return Self(matrix: m)

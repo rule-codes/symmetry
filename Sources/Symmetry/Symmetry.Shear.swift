@@ -10,7 +10,7 @@ extension Symmetry {
         @inlinable
         public init(_ factors: consuming InlineArray<N, InlineArray<N, Scalar>>) {
             var factors = factors
-            (0..<N).forEach { i in
+            for i in (0..<N) {
                 factors[i][i] = .zero
             }
             self.storage = factors
