@@ -1,6 +1,6 @@
 # symmetry
 
-Use this package when you need a rotation or shear held as the plain numbers of its N by N matrix, or a rotation by a whole number of quarter turns. Start from `Symmetry.Rotation<N, Scalar>`, `Symmetry.Shear<N, Scalar>` or `Symmetry.Phase`. If you want a rotation recorded as ordered steps in coordinate planes, without multiplying anything out, use swift-rotation. For one validated shear of a single axis along another, use swift-shear. For per-axis scale factors, use swift-scale. For quarter turns alongside angles in radians and degrees, use swift-angle.
+Use this package when you need a rotation or shear held as the plain numbers of its N by N matrix, or a rotation by a whole number of quarter turns. Start from `Symmetry.Rotation<N, Scalar>`, `Symmetry.Shear<N, Scalar>` or `Symmetry.Phase`. If you want a rotation recorded as ordered steps in coordinate planes, without multiplying anything out, use rotation. For one validated shear of a single axis along another, use shear. For per-axis scale factors, use scale. For quarter turns alongside angles in radians and degrees, use angle.
 
 ## Laws
 
