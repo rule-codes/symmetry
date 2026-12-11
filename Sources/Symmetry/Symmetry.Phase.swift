@@ -1,5 +1,5 @@
 extension Symmetry {
-    public enum Phase: Int, Sendable, Hashable, CaseIterable {
+    @frozen public enum Phase: Int, Sendable, Hashable, CaseIterable {
 
         case zero = 0
 
@@ -18,9 +18,6 @@ extension Symmetry.Phase {
         rawValue * 90
     }
 
-    /// The phase `degrees` names, reduced modulo 360, or nil unless it is a
-    /// whole number of quarter turns. Any integer type is accepted, of either
-    /// sign: -90 gives `threeQuarter`.
     @inlinable
     public init?<Degrees: BinaryInteger>(degrees: Degrees) {
         guard degrees.isMultiple(of: 90) else { return nil }

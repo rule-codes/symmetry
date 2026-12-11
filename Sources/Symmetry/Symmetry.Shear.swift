@@ -1,12 +1,9 @@
 extension Symmetry {
-    public struct Shear<let N: Int, Scalar: FloatingPoint> {
+    @frozen public struct Shear<let N: Int, Scalar: FloatingPoint> {
 
-        /// The amounts of shear. The diagonal is always zero: a shear has no
-        /// amount along an axis onto itself, so it is not part of the value.
         @usableFromInline
         internal var storage: InlineArray<N, InlineArray<N, Scalar>>
 
-        /// Creates a shear from its factors, setting the diagonal to zero.
         @inlinable
         public init(_ factors: consuming InlineArray<N, InlineArray<N, Scalar>>) {
             var factors = factors

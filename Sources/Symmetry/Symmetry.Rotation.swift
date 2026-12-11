@@ -1,5 +1,5 @@
 extension Symmetry {
-    public struct Rotation<let N: Int, Scalar> {
+    @frozen public struct Rotation<let N: Int, Scalar> {
 
         public var matrix: InlineArray<N, InlineArray<N, Scalar>>
 
