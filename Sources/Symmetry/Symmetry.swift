@@ -1,1 +1,1 @@
-@frozen public enum Symmetry {}
+public enum Symmetry {}
