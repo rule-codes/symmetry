@@ -93,6 +93,3 @@ extension Symmetry.Rotation where N == 2, Scalar: SignedNumeric {
         self.init(matrix: m)
     }
 }
-
-@available(*, deprecated, renamed: "Symmetry.Rotation")
-public typealias Rotation<let N: Int, Scalar> = Symmetry.Rotation<N, Scalar>
