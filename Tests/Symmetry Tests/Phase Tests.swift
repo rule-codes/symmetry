@@ -21,4 +21,11 @@ extension `Symmetry Tests`.Unit {
         #expect(Symmetry.Phase(degrees: Int64.max - Int64.max % 90) != nil)
         #expect(Symmetry.Phase.threeQuarter.degrees == 270)
     }
+
+    @Test(arguments: [-720, -450, -360, -90, 0, 90, 180, 270, 360, 450, 810])
+    func `A phase in degrees always lies from 0 to 270`(degrees: Int) throws {
+        let phase = try #require(Symmetry.Phase(degrees: degrees))
+        #expect((0...270).contains(phase.degrees))
+        #expect(phase.degrees % 90 == 0)
+    }
 }
