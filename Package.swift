@@ -39,7 +39,7 @@ let package = Package(
             name: "Symmetry Pair",
             dependencies: [
                 .target(name: "Symmetry"),
-                .product(name: "Pair", package: "pair"),
+                .product(name: "Pair", package: "pair", condition: .when(traits: ["Pair"])),
             ]
         ),
         .testTarget(
