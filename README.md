@@ -4,6 +4,14 @@ Use this package when you need a rotation or shear held as the plain numbers of 
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/symmetry", branch: "main")`
+- `.product(name: "Symmetry", package: "symmetry")`
+- `.product(name: "Symmetry Pair", package: "symmetry")`
+
 ## Products
 
 - `Symmetry` (library)
@@ -25,9 +33,6 @@ Class: atom.
 
 ### Symmetry
 
-- `Phase` (typealias)
-- `Rotation` (typealias)
-- `Shear` (typealias)
 - `Symmetry` (enum)
 - `Symmetry.Phase` (enum)
 - `Symmetry.Rotation` (struct)
