@@ -77,3 +77,16 @@ extension `Symmetry Tests`.Unit {
         #expect(Set([shear, Symmetry.Shear<2, Double>(x: 5, y: 7)]).count == 1)
     }
 }
+
+extension `Symmetry Tests`.Unit {
+
+    @Test
+    func `A phase gives the rotation by its degrees, counterclockwise`() {
+        let matrices = Symmetry.Phase.allCases.map { phase in
+            let matrix = Symmetry.Rotation<2, Int>(phase).matrix
+            return [matrix[0][0], matrix[0][1], matrix[1][0], matrix[1][1]]
+        }
+
+        #expect(matrices == [[1, 0, 0, 1], [0, -1, 1, 0], [-1, 0, 0, -1], [0, 1, -1, 0]])
+    }
+}
