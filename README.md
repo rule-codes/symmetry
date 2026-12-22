@@ -1,6 +1,6 @@
 # symmetry
 
-Use this package when you need a rotation held as the plain numbers of its N by N matrix, or a rotation by a whole number of quarter turns.
+Use this package when you need a rotation or shear held as the plain numbers of its N by N matrix, or a rotation by a whole number of quarter turns.
 
 Class: atom.
 
