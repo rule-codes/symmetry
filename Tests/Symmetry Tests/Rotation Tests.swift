@@ -16,28 +16,23 @@ extension `Symmetry Tests`.Unit {
     }
 
     @Test
-    func `The identity rotation has ones on the diagonal and the identity shear has every factor zero`() {
+    func `The identity rotation has ones on the diagonal`() {
         let rotation = Symmetry.Rotation<3, Double>.identity
-        let shear = Symmetry.Shear<3, Double>.identity
 
         for row in 0..<3 {
             for column in 0..<3 {
                 #expect(rotation.matrix[row][column] == (row == column ? 1 : 0))
-                #expect(shear.factors[row][column] == 0)
             }
         }
     }
 
     @Test
-    func `A two dimensional rotation encodes as keys a, b, c, d and a shear as keys x and y`() throws {
+    func `A two dimensional rotation encodes as keys a, b, c, d`() throws {
         let rotation = Symmetry.Rotation<2, Double>(cos: 0.6, sin: 0.8)
-        let shear = Symmetry.Shear<2, Double>(x: 2, y: -4)
 
         let rotated = try JSONSerialization.jsonObject(with: JSONEncoder().encode(rotation)) as? [String: Double]
-        let sheared = try JSONSerialization.jsonObject(with: JSONEncoder().encode(shear)) as? [String: Double]
 
         #expect(rotated == ["a": 0.6, "b": -0.8, "c": 0.8, "d": 0.6])
-        #expect(sheared == ["x": 2, "y": -4])
     }
 
     @Test
@@ -62,19 +57,6 @@ extension `Symmetry Tests`.Unit {
         #expect(decoded == rotation)
         #expect(rotation != mirrored)
         #expect(Set([rotation, decoded, mirrored]).count == 2)
-    }
-
-    @Test
-    func `Setting a shear factor changes that factor and leaves the diagonal zero`() {
-        var shear = Symmetry.Shear<2, Double>(x: 2, y: 3)
-        shear.x = 5
-        shear.y = 7
-
-        #expect(shear.factors[0][1] == 5)
-        #expect(shear.factors[1][0] == 7)
-        #expect(shear.factors[0][0] == 0)
-        #expect(shear.factors[1][1] == 0)
-        #expect(Set([shear, Symmetry.Shear<2, Double>(x: 5, y: 7)]).count == 1)
     }
 }
 
