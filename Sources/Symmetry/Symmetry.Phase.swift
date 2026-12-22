@@ -1,5 +1,5 @@
 extension Symmetry {
-    @frozen public enum Phase: Int, Sendable, Hashable, CaseIterable {
+    @frozen public enum Phase: Int, Hashable, CaseIterable {
 
         case zero = 0
 
