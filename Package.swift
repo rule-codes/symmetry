@@ -47,7 +47,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Symmetry Pair"),
                 .target(name: "Symmetry"),
-                .product(name: "Pair", package: "pair"),
+                .product(name: "Pair", package: "pair", condition: .when(traits: ["Pair"])),
             ]
         ),
     ],
