@@ -47,3 +47,33 @@ extension `Symmetry Tests`.Unit {
         #expect(String(decoding: encoded, as: UTF8.self) == "[0,1,2,3]")
     }
 }
+
+extension `Symmetry Tests`.Unit {
+
+    @Test
+    func `Two dimensional rotations are one value when all four entries agree`() throws {
+        let rotation = Symmetry.Rotation<2, Double>(cos: 0.6, sin: 0.8)
+        let mirrored = Symmetry.Rotation<2, Double>(cos: 0.6, sin: -0.8)
+        let decoded = try JSONDecoder().decode(
+            Symmetry.Rotation<2, Double>.self,
+            from: JSONEncoder().encode(rotation)
+        )
+
+        #expect(decoded == rotation)
+        #expect(rotation != mirrored)
+        #expect(Set([rotation, decoded, mirrored]).count == 2)
+    }
+
+    @Test
+    func `Setting a shear factor changes that factor and leaves the diagonal zero`() {
+        var shear = Symmetry.Shear<2, Double>(x: 2, y: 3)
+        shear.x = 5
+        shear.y = 7
+
+        #expect(shear.factors[0][1] == 5)
+        #expect(shear.factors[1][0] == 7)
+        #expect(shear.factors[0][0] == 0)
+        #expect(shear.factors[1][1] == 0)
+        #expect(Set([shear, Symmetry.Shear<2, Double>(x: 5, y: 7)]).count == 1)
+    }
+}
