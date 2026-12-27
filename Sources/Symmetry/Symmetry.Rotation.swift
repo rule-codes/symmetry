@@ -69,28 +69,15 @@ extension Symmetry.Rotation where Scalar: ExpressibleByIntegerLiteral {
 
     @inlinable
     public static var identity: Self {
-        var m = InlineArray<N, InlineArray<N, Scalar>>(
-            repeating: InlineArray<N, Scalar>(repeating: 0)
-        )
-        for i in (0..<N) {
-            m[i][i] = 1
-        }
-        return Self(matrix: m)
+        Self(matrix: InlineArray { row in InlineArray { column in row == column ? 1 : 0 } })
     }
 }
 
-extension Symmetry.Rotation where N == 2, Scalar: SignedNumeric {
+extension Symmetry.Rotation where N == 2, Scalar: FloatingPoint {
 
     @inlinable
     public init(cos: Scalar, sin: Scalar) {
-        var m = InlineArray<2, InlineArray<2, Scalar>>(
-            repeating: InlineArray<2, Scalar>(repeating: .zero)
-        )
-        m[0][0] = cos
-        m[0][1] = -sin
-        m[1][0] = sin
-        m[1][1] = cos
-        self.init(matrix: m)
+        self.init(matrix: [[cos, -sin], [sin, cos]])
     }
 }
 
@@ -99,10 +86,10 @@ extension Symmetry.Rotation where N == 2, Scalar: SignedNumeric {
     @inlinable
     public init(_ phase: Symmetry.Phase) {
         switch phase {
-        case .zero: self.init(cos: 1, sin: 0)
-        case .quarter: self.init(cos: 0, sin: 1)
-        case .half: self.init(cos: -1, sin: 0)
-        case .threeQuarter: self.init(cos: 0, sin: -1)
+        case .zero: self.init(matrix: [[1, 0], [0, 1]])
+        case .quarter: self.init(matrix: [[0, -1], [1, 0]])
+        case .half: self.init(matrix: [[-1, 0], [0, -1]])
+        case .threeQuarter: self.init(matrix: [[0, 1], [-1, 0]])
         }
     }
 }

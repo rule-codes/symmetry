@@ -15,15 +15,19 @@ extension Symmetry.Phase {
 
     @inlinable
     public var degrees: Int {
-        rawValue * 90
+        switch self {
+        case .zero: 0
+        case .quarter: 90
+        case .half: 180
+        case .threeQuarter: 270
+        }
     }
 
     @inlinable
     public init?<Degrees: BinaryInteger>(degrees: Degrees) {
-        guard degrees.isMultiple(of: 90) else { return nil }
-        var quarters = (degrees / 90) % 4
-        if quarters < 0 { quarters += 4 }
-        self.init(rawValue: Int(quarters))
+        let turned = Int(exactly: degrees) ?? Int(truncatingIfNeeded: degrees % 360)
+        guard turned.isMultiple(of: 90) else { return nil }
+        self.init(rawValue: (turned / 90) & 3)
     }
 }
 

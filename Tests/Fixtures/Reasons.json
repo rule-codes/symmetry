@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Symmetry/Symmetry.Phase.swift init arithmetic",
+    "digest": "ba3078e25887ff48-80fa867932d665d3",
+    "claim": "safe",
+    "reason": "The right side of ?? runs only when Int(exactly: degrees), on the same line, gives nil. The number then lies outside Int, so its type is wider than Int and holds 360, and a remainder by 360 is smaller than the number.",
+    "writer": 9809
+  }
+]
