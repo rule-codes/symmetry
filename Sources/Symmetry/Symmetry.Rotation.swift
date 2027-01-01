@@ -12,23 +12,28 @@ extension Symmetry {
 
 extension Symmetry.Rotation: Sendable where Scalar: Sendable {}
 
-extension Symmetry.Rotation: Equatable where N == 2, Scalar: Equatable {
+extension Symmetry.Rotation: Equatable where Scalar: Equatable {
 
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.matrix[0][0] == rhs.matrix[0][0] && lhs.matrix[0][1] == rhs.matrix[0][1]
-            && lhs.matrix[1][0] == rhs.matrix[1][0] && lhs.matrix[1][1] == rhs.matrix[1][1]
+        for row in 0..<N {
+            for column in 0..<N where lhs.matrix[row][column] != rhs.matrix[row][column] {
+                return false
+            }
+        }
+        return true
     }
 }
 
-extension Symmetry.Rotation: Hashable where N == 2, Scalar: Hashable {
+extension Symmetry.Rotation: Hashable where Scalar: Hashable {
 
     @inlinable
     public func hash(into hasher: inout Hasher) {
-        hasher.combine(matrix[0][0])
-        hasher.combine(matrix[0][1])
-        hasher.combine(matrix[1][0])
-        hasher.combine(matrix[1][1])
+        for row in 0..<N {
+            for column in 0..<N {
+                hasher.combine(matrix[row][column])
+            }
+        }
     }
 }
 

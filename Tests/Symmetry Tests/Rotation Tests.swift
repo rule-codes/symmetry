@@ -72,3 +72,17 @@ extension `Symmetry Tests`.Unit {
         #expect(matrices == [[1, 0, 0, 1], [0, -1, 1, 0], [-1, 0, 0, -1], [0, 1, -1, 0]])
     }
 }
+
+extension `Symmetry Tests`.Unit {
+
+    @Test
+    func `Three dimensional rotations are one value only when every entry agrees`() {
+        let identity = Symmetry.Rotation<3, Int>.identity
+        var changed = identity
+        changed.matrix[2][2] = -1
+
+        #expect(identity == .identity)
+        #expect(identity != changed)
+        #expect(Set([identity, .identity, changed]).count == 2)
+    }
+}
